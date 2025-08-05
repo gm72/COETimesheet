@@ -1,0 +1,62 @@
+﻿@model IEnumerable<NSCToday.Models.AccessControl>
+
+@if (Session["AccessExists"] != null)
+{
+    <div id="divMessage" class="alert alert-danger" role="alertdialog" style="text-align:center">
+        User Already Exists in Access Control
+        @{
+            Session.Remove("AccessExists");
+        }
+    </div>
+            }
+
+<div style="background-color:#fff;">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h2>Access Control List</h2>
+        </div>
+        <div class="panel-body">
+            <p>
+                <input type="button" class='btn btn-primary btn-sm' value="Add New User" onclick="location.href='@Url.Action("Create")'" />
+            </p>
+            <table class="table table-hover table-striped table-responsive">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Employee)
+                    </th>
+                    @*<th>
+                            @Html.DisplayNameFor(model => model.Manager)
+                        </th>*@
+                    <th>
+                        @Html.DisplayNameFor(model => model.FirstName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.LastName)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Employee)
+                        </td>
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.Manager)
+                            </td>*@
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FirstName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LastName)
+                        </td>
+                        <td>
+                            @Html.ActionLink("Delete", "Delete", new { id = item.AccessControlId })
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>

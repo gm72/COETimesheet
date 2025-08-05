@@ -1,0 +1,51 @@
+﻿@{
+    ViewBag.Title = "RoleListForUser";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="panel panel-default" style="margin-top:20px;">
+    <div class="panel-heading"><h2>Manage Roles</h2></div>
+    <div class="panel-body">
+
+        <p></p>
+
+        <nav class="navbar navbar-default">
+            <div class="container-fluid">
+                <ul class="nav navbar-nav navbar-tab">
+                    <li class="active"><a href="@Url.Action("RoleListForUser", "Account")">List Roles for User</a></li>
+                    <li><a href="@Url.Action("RoleAddToUser", "Account")">Add Role to User</a></li>
+                    <li><a href="@Url.Action("RoleRemoveFromUser", "Account")">Remove Role from User</a></li>
+                </ul>
+            </div>
+        </nav>  
+
+        @using (Html.BeginForm("GetRoles", "Account"))
+            {
+            @Html.AntiForgeryToken()
+            <p>
+                Name : @Html.DropDownList("ActualName", ViewBag.Name as SelectList, "Please select", new { @class = "form-control" })
+            </p>
+
+                    <input class="btn btn-default" type="submit" value="List Roles for User" />
+        }
+
+        <p></p>
+
+        <div>
+            @if (ViewBag.RolesForThisUser != null)
+            {
+                <div class="alert alert-success">
+                    <h3>Roles for this user </h3>
+                    <ol>
+                        @foreach (string s in ViewBag.RolesForThisUser)
+                {
+                            <li>@s</li>
+                        }
+                    </ol>
+                </div>
+            }
+        </div>
+    </div>
+</div>

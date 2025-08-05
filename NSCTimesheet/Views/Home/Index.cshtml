@@ -1,0 +1,25 @@
+﻿@{
+    ViewBag.Title = "NSC Timesheet";
+}
+<div style="background-color:#fff;">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h2>COE Timesheet App</h2>
+        </div>
+        <div class="panel-body">
+
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-info text-center" role="alertdialog">
+                    <span class="fa fa-calendar" aria-hidden="true"></span>
+                    @TempData["Message"].ToString()
+                </div>
+            }
+
+            @*<p class="lead" style="text-align:center;">Welcome to the NSC classified employee timesheet application.</p>
+                <p style="text-align:center;">To enter your time, please log in with your NSHE credentials.</p>*@
+
+            <center><img src="~/Content/images/Logo-Stacked-Resized.png" class="img-responsive img-rounded" /></center>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,570 @@
+﻿body {
+    /*background-image: url('/Timesheet/Content/images/light-grey-gradient-background-5.jpg');
+    background-size: cover;
+    background-repeat: repeat-x;*/
+    background: url('../Content/images/nsc-image-007-800x1200-blur.jpg') no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    padding-top: 80px;
+    padding-bottom: 20px;
+    font-family: 'Lato', sans-serif;
+    margin-bottom: 60px;
+}
+
+/* Set padding to keep content from hitting the edges */
+.body-content {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists
+   will truncate terms that are too long to fit in the left column
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+.navbar-brand {
+    float: left;
+    height: 50px;
+    padding: 15px 15px;
+    font-size: 18px;
+    line-height: 20px;
+    /*text-shadow: 3px 1px 1px #000;*/
+    font-size: 1.5em;
+}
+
+@media (min-width: 768px) {
+    .navbar > .container .navbar-brand, .navbar > .container-fluid .navbar-brand {
+        margin-left: -15px;
+        font-size: 2.2em;
+        /*text-shadow: 5px 1px 1px #000;*/
+    }
+}
+
+.k-textbox > input, input.k-textbox, input.k-textbox:hover, textarea.k-textbox, textarea.k-textbox:hover {
+    width: 100%;
+}
+
+.navbar-inverse .navbar-collapse, .navbar-inverse .navbar-form {
+    border: 0px;
+}
+
+.navbar-inverse {
+    background-color: #fff !important;
+    color: #000;
+}
+
+    .navbar-inverse .navbar-brand {
+        color: #000;
+    }
+
+    .navbar-inverse .navbar-nav > li > a {
+        color: #000;
+    }
+
+.btn-success {
+    color: #fff;
+    background-color: #262525;
+    border-color: #000;
+}
+
+.btn-default {
+    color: #fff;
+    background-color: slategray;
+    border-color: #808080;
+}
+
+.btn-default:hover {
+    color: #000;
+    background-color: #fbb445;
+    border-color: #808080;
+}
+
+    .btn-success:hover {
+        color: #000;
+        background-color: #fff;
+        border-color: #fbb445;
+    }
+
+.btn-xs, .btn-group-xs > .btn {
+    padding: 1px 5px;
+    font-size: 12px;
+    line-height: 1.5;
+    border-radius: 3px;
+    color: #000;
+    font-weight: bold;
+}
+
+a {
+    color: #262525;
+    text-decoration: none;
+}
+
+.label-success {
+    background-color: #7fc2b1;
+    color: #262525;
+}
+
+.label-warning {
+    background-color: #7fc2b1;
+    color: #262525;
+}
+
+.label-clock-in {
+    background-color: #f8a398;
+}
+
+.label-lunch-out {
+    background-color: #51a0ed;
+}
+
+.label-lunch-in {
+    background-color: #56ca85;
+}
+
+.label-clock-out {
+    background-color: #999ccc;
+}
+
+.label-clock-annual {
+    background-color: #808080;
+}
+
+.label-clock-sick {
+    background-color: #262525;
+}
+
+.btn-success:hover, .btn-success:focus, .btn-success:active, .btn-success.active, .open .dropdown-toggle.btn-success {
+    color: #262525;
+    background-color: #fbb445;
+    border-color: #e79280;
+}
+
+.pagination > .active > a, .pagination > .active > span, .pagination > .active > a:hover, .pagination > .active > span:hover, .pagination > .active > a:focus, .pagination > .active > span:focus {
+    z-index: 2;
+    color: #000;
+    cursor: default;
+    background-color: #fbb445 !important;
+    border-color: #000;
+}
+
+.panel-title {
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 16px;
+    color: #000;
+}
+
+@media (max-width: 767px) {
+    .navbar-inverse .navbar-nav .open .dropdown-menu > li > a {
+        color: #000;
+    }
+}
+
+.nav > li > a:hover, .nav > li > a:focus {
+    background-color: #262525 !important;
+    text-decoration: none;
+}
+
+/*.navbar-brand {
+    background-image: url(../Content/images/nsc-200x70.png);
+    background-size:auto;
+    background-repeat:no-repeat;
+}*/
+
+.navbar-brand {
+    background-image: url('../Content/images/Logo-Horizontal-Resized.png');
+    max-height: 70px;
+    overflow: visible;
+    padding-top: 0;
+    padding-bottom: 0;
+    background-repeat: no-repeat;
+}
+
+.navbar a.navbar-brand {
+    padding: 65px 15px 8px 250px;
+}
+
+.navbar-fixed-top {
+    top: 0;
+    border-width: 10px !important;
+    border-color: #fff !important;
+}
+
+.label-lg {
+    font-size: 1.5em;
+}
+
+.fa-graduation-cap {
+    font-size: 1.8em;
+}
+
+.btn-primary
+{
+    background-color:cadetblue;
+    color:white;
+    border:0px;
+}
+
+.btn-primary:hover {
+    background-color: #fbb445;
+    color: #000;
+}
+
+.text-shadow-header {
+    text-shadow: 1px 1px 3px #fbb445;
+}
+
+.roles-btn {
+    background-color: slategray;
+    color: antiquewhite;
+}
+
+    .roles-btn:hover {
+        background-color: slategray;
+        color: #FFF;
+    }
+
+.myButt {
+    outline: none;
+    border: none;
+    padding: 15px;
+    display: block;
+    margin: 50px auto;
+    cursor: pointer;
+    font-size: 16px;
+    background-color: rgba(0, 0, 0, 0.80);
+    position: relative;
+    border: 2px solid #fff;
+    transition: all 0.5s ease;
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+    -ms-transition: all 0.5s ease;
+}
+
+.one {
+    border-color: #fbb445;
+    overflow: hidden;
+    color: #fbb445;
+}
+
+    .one .insider {
+        background-color: #fbb445;
+        width: 100%;
+        height: 20px;
+        position: absolute;
+        left: -135px;
+        transform: rotateZ(45deg);
+        -webkit-transform: rotateZ(45deg);
+        -moz-transform: rotateZ(45deg);
+        -o-transform: rotateZ(45deg);
+        -ms-transform: rotateZ(45deg);
+    }
+
+    .one:hover {
+        background-color: #fbb445;
+        border-color: #000;
+        color: #000;
+    }
+
+        .one:hover .insider {
+            transition: all 0.3s ease;
+            -webkit-transition: all 0.3s ease;
+            -moz-transition: all 0.3s ease;
+            -o-transition: all 0.3s ease;
+            -ms-transition: all 0.3s ease;
+            left: 135px;
+        }
+
+.two {
+    color: #fbb445;
+    border-color: #fbb445;
+}
+
+    .two:hover {
+        border-color: #fbb445;
+        color: #fbb445;
+        animation: shakeThatBooty 0.3s linear 1;
+        -webkit-animation: shakeThatBooty 0.3s linear 1;
+        -moz-animation: shakeThatBooty 0.3s linear 1;
+        -o-animation: shakeThatBooty 0.3s linear 1;
+        -ms-animation: shakeThatBooty 0.3s linear 1;
+    }
+
+@keyframes shakeThatBooty {
+    33% {
+        transform: rotateZ(10deg);
+        -webkit-transform: rotateZ(10deg);
+        -moz-transform: rotateZ(10deg);
+        -o-transform: rotateZ(10deg);
+        -ms-transform: rotateZ(10deg);
+    }
+
+    67% {
+        transform: rotateZ(-10deg);
+        -webkit-transform: rotateZ(-10deg);
+        -moz-transform: rotateZ(-10deg);
+        -o-transform: rotateZ(-10deg);
+        -ms-transform: rotateZ(-10deg);
+    }
+
+    100% {
+        transform: rotateZ(10deg);
+        -webkit-transform: rotateZ(10deg);
+        -moz-transform: rotateZ(10deg);
+        -o-transform: rotateZ(10deg);
+        -ms-transform: rotateZ(10deg);
+    }
+}
+
+.three {
+    color: #fbb445;
+    border-color: transparent;
+}
+
+    .three:before, .three:after {
+        width: 0;
+        height: 3px;
+        content: " ";
+        background-color: #fbb445;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transition: all 0.3s ease;
+        -webkit-transition: all 0.3s ease;
+        -moz-transition: all 0.3s ease;
+        -o-transition: all 0.3s ease;
+        -ms-transition: all 0.3s ease;
+    }
+
+    .three:after {
+        top: 100%;
+    }
+
+    .three:hover {
+        letter-spacing: 8px;
+        color: #F44336;
+    }
+
+        .three:hover:before, .three:hover:after {
+            width: 100%;
+            left: 0;
+        }
+
+        .three:hover:after {
+            width: 100%;
+            left: 0;
+        }
+
+.four {
+    overflow: hidden;
+}
+
+    .four span {
+        color: #fbb445;
+        display: inline-block;
+        transition: all 0.3s ease;
+        -webkit-transition: all 0.3s ease;
+        -moz-transition: all 0.3s ease;
+        -o-transition: all 0.3s ease;
+        -ms-transition: all 0.3s ease;
+    }
+
+    .four .icon {
+        position: absolute;
+        left: -60px;
+        top: 0;
+        color: #fff;
+        padding: 20px;
+        background-color: #fbb445;
+        transition: all 0.3s ease;
+        -webkit-transition: all 0.3s ease;
+        -moz-transition: all 0.3s ease;
+        -o-transition: all 0.3s ease;
+        -ms-transition: all 0.3s ease;
+    }
+
+    .four:hover .icon {
+        left: 0px;
+    }
+
+    .four:hover span {
+        color: #F44336;
+        margin-left: 50px;
+    }
+
+.five {
+    overflow: hidden;
+    color: #fff;
+}
+
+    .five .layer {
+        color: #fff;
+        position: absolute;
+        top: -70px;
+        width: 100%;
+        left: 0;
+        padding: 20px 0;
+        background-color: #F44336;
+        transition: all 0.3s ease;
+        -webkit-transition: all 0.3s ease;
+        -moz-transition: all 0.3s ease;
+        -o-transition: all 0.3s ease;
+        -ms-transition: all 0.3s ease;
+    }
+
+    .five:hover .layer {
+        top: 0;
+    }
+
+.custom-padding {
+    padding: 15px;
+}
+
+.label {
+    color: #000;
+}
+
+.form-control {
+    display: inline !important;
+}
+
+.modal {
+    text-align: center;
+}
+
+.modal-dialog {
+    display: inline-block;
+    width: auto;
+}
+
+.totalTime
+{
+    /*color:#081a42;*/
+    font-family: 'Lato', sans-serif;
+    font-size:1.5em;
+    text-align:center;
+}
+
+h2
+{
+    /*font-family: 'Lobster', cursive;*/
+    font-size:2.5em;
+    text-align:center;
+    /*text-shadow: 2px 2px goldenrod;*/
+}
+
+h3
+{
+    text-align:center;
+}
+
+.alert-info
+{
+    background-color:#fbb445;
+    color:#000;
+}
+
+.list-item {
+    list-style-position: inside;
+    padding:5px;
+}
+
+ul.nav a:hover {
+    color: lightgoldenrodyellow !important;
+}
+
+.navbar-default .navbar-nav > .active > a, .navbar-default .navbar-nav > .active > a:hover, .navbar-default .navbar-nav > .active > a:focus
+{
+    background-color:lightgoldenrodyellow;
+    color:#000;
+}
+
+
+
+#feedback {
+    position: fixed;
+    left: 0;
+    bottom: 50px;
+    height: 300px;
+    margin-left: -3px;
+    margin-bottom: -3px;
+}
+
+#feedback-form {
+    float: left;
+    width: 300px;
+    height: 100%;
+    z-index: 1000;
+    padding-left: 5px;
+    padding-right: 10px;
+    background-clip: 'padding-box';
+    border: 1px solid rgba(0,0,0,.2);
+    -moz-border-radius: 0px;
+    -webkit-border-radius: 0px;
+    border-radius: 0px;
+    -webkit-box-shadow: 0 5px 10px rgba(0,0,0,.2);
+    -moz-box-shadow: 0 5px 10px rgba(0,0,0,.2);
+    box-shadow: 0 5px 10px rgba(0,0,0,.2);
+}
+
+#feedback-tab {
+    float: right;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    text-align: center;
+    width: 120px;
+    height: 42px;
+    background-color: rgba(0,0,0,0.5);
+    margin-top: 60px;
+    margin-left: -42px;
+    padding-top: 5px;
+    -moz-border-radius: 3px;
+    -webkit-border-radius: 3px;
+    border-radius: 3px;
+    -webkit-transform: rotate(90deg);
+    -moz-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+    -o-transform: rotate(90deg);
+    transform: rotate(90deg);
+}
+
+    #feedback-tab:hover {
+        background-color: rgba(0,0,0,0.4);
+    }
+
+#feedback-form textarea {
+    resize: none;
+}
+
+.icon-bar {
+    background-color: darkgoldenrod !important;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60px; /* Set the fixed height of the footer here */
+    line-height: 60px; /* Vertically center the text there */
+    background-color: #f5f5f5;
+    opacity:0.3;
+    text-align:center;
+}

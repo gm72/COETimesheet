@@ -1,0 +1,247 @@
+﻿@model IEnumerable<NSCToday.Models.Timesheet>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <h2>Timesheet Entries</h2>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-12">
+                @if (ViewBag.Message != null)
+                {
+                    <div id="divMessage" class="@ViewBag.CSS" role="alertdialog">
+                        @ViewBag.Message
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="row">
+            @using (Html.BeginForm("Index", "Timesheet", FormMethod.Get))
+            {
+                <div class="col-md-4">
+                    @{
+                        if (User.IsInRole("Admin") || User.IsInRole("Approver"))
+                        {
+                            @Html.DropDownList("UserDetails", null, new { @class = "form-control" });
+                            <p></p>
+                        }
+                    }
+                </div>
+
+                <div class="col-md-8">
+                    <label for="endDate">Show time for week ending:</label>
+                    @(Html.Kendo().DatePicker()
+                        .Name("endDate").Value(@ViewBag.myEndDate)
+                        .HtmlAttributes(new { id = "weekEnding" })
+                    )
+                    @*<input id="weekEnding" style="width: 265px" value="@ViewBag.myEndDate">*@
+                    <input type="submit" id="submit" name="submit" value="Refresh" class="btn btn-default btn-sm" />
+                    <input type="button" class='btn btn-success btn-sm' value="Previous Week" onclick="location.href='@Url.Action("PrevWeek", "Timesheet")'" />
+                    <input type="button" class='btn btn-success btn-sm' value="Current Week" onclick="location.href='@Url.Action("Reset", "Timesheet")'" />
+                </div>
+
+                @*<div class="demo-section k-content">
+                    <h4>Disable weekends</h4>
+                    <input id="weekend-date-picker" style="width: 100%">
+
+                    <h4 style="margin-top:1em">Disable Federal Holidays in USA in 2015</h4>
+                    <input id="holidays-date-picker" style="width: 100%">
+                </div>*@
+
+                        }
+        </div>
+
+        @{
+
+            if (ViewBag.showAdd != null && ViewBag.showAdd == true)
+            {
+                <input type="button" class='btn btn-success btn-sms' value="Add" onclick="location.href='@Url.Action("Create", "Timesheet")'" />
+            }
+
+        }
+
+        <p></p>
+
+        <table class="table table-hover table-condensed table-responsive table-striped">
+            <tr>
+                <td style="width:200px;">
+                    @Html.ActionLink("Employee Name", "Index",
+                    new { sortOrder = "Name", CurrentSort = ViewBag.CurrentSort })
+                </td>
+                <td style="width:100px;">
+                    @Html.ActionLink("Status", "Index",
+                    new { sortOrder = "StatusCode", CurrentSort = ViewBag.CurrentSort })
+                </td>
+                <td style="width:100px;">
+                    @Html.ActionLink("Date", "Index",
+                    new { sortOrder = "Date", CurrentSort = ViewBag.CurrentSort })
+                </td>
+                <td style="width:100px;">
+                    @Html.DisplayNameFor(model => model.In)
+                </td>
+                <td style="width:100px;">
+                    @Html.DisplayNameFor(model => model.LunchOut)
+                </td>
+                <td style="width:100px;">
+                    @Html.ActionLink("Type", "Index",
+                    new { sortOrder = "OtherType", CurrentSort = ViewBag.CurrentSort })
+                </td>
+                <td style="width:100px;">
+                    @Html.DisplayNameFor(model => model.LunchIn)
+                </td>
+                <td style="width:100px;">
+                    @Html.DisplayNameFor(model => model.Out)
+                </td>
+                <td style="width:100px;">
+                    @Html.ActionLink("Type", "Index",
+                    new { sortOrder = "Type", CurrentSort = ViewBag.CurrentSort })
+                </td>
+                <td style="width:150px;">
+                    @Html.DisplayNameFor(model => model.Comments)
+                </td>
+                @{
+
+                    if (ViewBag.showControls != null && ViewBag.showControls == true)
+                    {
+                        <td style="width:100px;"></td>
+                    }
+
+                }
+            </tr>
+        </table>
+
+        <div style="height: 100%; overflow: auto;">
+            <table class="table table-hover table-condensed table-responsive table-striped">
+
+                @foreach (var item in Model)
+            {
+                    <tr>
+                        <td style="width:200px;">
+                            @Html.DisplayFor(modelItem => item.FirstName) @Html.DisplayFor(modelItem => item.LastName)
+                        </td>
+                        <td style="width:100px;">
+                            @if (item.StatusCode == 0)
+                            {
+                                <span class="label label-default">Not Submitted</span>
+                            }
+                            else if (item.StatusCode == 1)
+                            {
+                                <span class="label label-info" style="color:#fff">Submitted</span>
+
+                            }
+                            else if (item.StatusCode == 2)
+                            {
+                                <span class="label label-success">Approved</span>
+                            }
+                            else if (item.StatusCode == 4)
+                            {
+                                <span class="label label-danger">Sent Back</span>
+                            }
+                        </td>
+
+                        <td style="width:100px;">
+                            @Html.DisplayFor(modelItem => item.Date)
+                        </td>
+                        <td style="width:100px;">
+                            @Html.DisplayFor(modelItem => item.In)
+                        </td>
+                        <td style="width:100px;">
+                            @Html.DisplayFor(modelItem => item.Out)
+                        </td>
+                        <td style="width:100px;">
+                            @Html.DisplayFor(modelItem => item.Type)
+                        </td>
+                        <td style="width:100px;">
+                            @Html.DisplayFor(modelItem => item.LunchIn)
+                        </td>
+                        <td style="width:100px;">
+                            @Html.DisplayFor(modelItem => item.LunchOut)
+                        </td>
+                        <td style="width:100px;">
+                            @if (item.OtherType == 0)
+                            {
+                                @Html.Label("");
+                            }
+                            else
+                            {
+                                @Html.DisplayFor(modelItem => item.OtherType)
+                            }
+                        </td>
+                        <td style="width:150px;">
+                            @Html.DisplayFor(modelItem => item.Comments)
+                        </td>
+                        @{
+                            if (ViewBag.showControls != null && ViewBag.showControls == true)
+                            {
+                                <td style="width:100px;">
+                                    @Html.ActionLink("Edit", "Edit", new { id = item.Id }) |
+                                    @Html.ActionLink("Delete", "Delete", new { id = item.Id })
+                                </td>
+                            }
+
+                        }
+                    </tr>
+                            }
+            </table>
+        </div>
+
+        @if (ViewBag.SecondaryMessage != null)
+            {
+            <div id="divSecondaryMessage" class="@ViewBag.SecondaryCSS" role="alertdialog">
+                @Html.Raw(ViewBag.SecondaryMessage)
+            </div>
+        }
+        @if (ViewBag.TotalTime != null)
+            {
+            <div class="@ViewBag.TimeCSS">Total Time Worked: @ViewBag.TotalTime</div>
+        }
+
+        <div class="row" align="center">
+            <div class="col-md-12" style="padding-bottom:10px;">
+
+                @{
+                    if (User.IsInRole("Admin"))
+                    {
+                        <button class="btn btn-default" onclick="@("window.location.href='" + @Url.Action("ResetEntry", "Timesheet", new { currUser = ViewBag.CurrUser, sid = ViewBag.sid }) + "'");">Reset</button>
+                    }
+
+                    if (ViewBag.showApprove != null && ViewBag.showApprove == true)
+                    {
+                        <button class="btn btn-primary" onclick="@("window.location.href='" + @Url.Action("Approve", "Timesheet", new { sid = ViewBag.sid, time = ViewBag.TotalTime }) + "'");">Approve</button>
+                        <p></p>
+                        @Html.Label("--OR--");
+                        <p></p>
+                        using (Html.BeginForm("SendBack", "Timesheet", FormMethod.Get))
+                        {
+                            <input type="submit" name="form" id="form" value="Send Back" class="btn btn-primary" /><br />
+                            <input type="hidden" value="@ViewBag.sid" name="sid" />
+                            <p></p>
+                            <textarea name="notes" rows="5" cols="25" placeholder="Enter Send Back Notes (Required)" class="form-control" required="required"></textarea>
+
+                        }
+                    }
+                    else if (ViewBag.showSubmit != null && ViewBag.showSubmit == true)
+                    {
+                        <input type="button" class='myButt one' value="Submit Timesheet" onclick="location.href='@Url.Action("SubmitHours", "Timesheet")'" />
+                    }
+
+                }
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="alert alert-info" style="background-color:whitesmoke">
+                By submitting this time record I agree that the above is a true and accurate record of my working hours. All vacation or sick leave hours used during this period have been recorded, non-exempt employee meal and any over time hours have been recorded, and I’ve received my rest periods as required by law.
+                <ul>
+                    <li>Time worked over six (6) hours per day must include at least ½ hour unpaid meal period.</li>
+                    <li>Per NAC 284.524, Insofar as practicable, the meal period must occur in the middle of the work shift. A rest period of 15 minutes must be granted for each 4-hour period.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

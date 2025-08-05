@@ -1,0 +1,29 @@
+﻿<table border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td bgcolor="#ccc" align="center" style="padding: 10px;" class="section-padding">
+            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="padding-bottom: 5px; max-width: 500px;" class="responsive-table">
+                <tr>
+                    <td align="center" height="100%" valign="top" width="100%" colspan="2">
+                        <table align="center" border="0" cellpadding="0" cellspacing="0" style="max-width:500px;">
+                            <tr>
+                                <td align="center" style="font-size: 25px; font-family: Candara; color: #000; padding-top: 30px;" class="padding">This is an automated response from the COE Timesheet Application.</td>
+                            </tr>
+                            <tr>
+                                <td align="center" style="padding: 20px 0 0 0; font-size: 16px; line-height: 25px; font-family: Candara; color: #000;" class="padding">
+                                    A timesheet for employee: <strong>@ViewBag.Name</strong> which was submitted for week-ending @ViewBag.WeekEnding.ToString("MM/dd/yyyy") has not yet been approved.
+                                    <p></p>
+                                    Please make sure to approve this timesheet.<br />
+                                    <p></p>
+                                    @{
+                                        string link = "http://webapps.nevadastate.edu/timesheet";
+                                    }
+                                    <a target="_blank" href=@link>Login to the App to make corrections</a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>

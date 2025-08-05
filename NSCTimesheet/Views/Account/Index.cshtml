@@ -1,0 +1,121 @@
+﻿@model IEnumerable<NSCToday.Models.ApplicationUser>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="panel panel-default" style="margin-top:20px;">
+    <div class="panel-heading">
+        <h2>Manage Users</h2>
+    </div>
+    <div class="panel-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-condensed table-responsive table-striped">
+                <tr>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.FirstName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.LastName)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Email)
+                    </th>
+
+                    <th>
+                        Approver Email
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.UserName)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.FTE)
+                    </th>
+
+                    <th>
+                        Active
+                    </th>
+
+                    @*<th>
+                            User Type
+                        </th>*@
+
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FirstName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LastName)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Email)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Approver)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.UserName)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FTE)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Subscription)
+                        </td>
+
+                        @*<td>
+                                @{
+                                    var al = item.AccessLevel;
+                                    var usertype = "User";
+
+                                    if (al == 1)
+                                    {
+                                        usertype = "Approver";
+                                    }
+
+                                }
+                                @Html.Display(usertype)
+                            </td>*@
+
+                        <td>
+                            @Html.ActionLink("Edit", "EditAdmin", new { id = item.Id }) |
+                            @Html.ActionLink("Details", "Details", new { id = item.Id }) |
+                            @Html.ActionLink("Delete", "Delete", new { id = item.Id })
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>
+
+<p></p>
+
+<div id="usersCount"></div>
+<script>
+    $(function () {
+        // Reference the auto-generated proxy for the hub.
+        var userActivity = $.connection.userActivityHub;
+        // Create a function that the hub can call back to display messages.
+        userActivity.client.updateUsersOnlineCount = function (count) {
+            // Add the message to the page.
+            $('#usersCount').text("Users Currently Using Application: " + count);
+        };
+        $.connection.hub.start();
+    });
+</script>

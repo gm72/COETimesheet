@@ -1,0 +1,191 @@
+﻿<div class="panel panel-default" style="margin-top:20px">
+    <div class="panel-heading">
+        <h2>Reporting</h2>
+    </div>
+
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <ul class="nav navbar-nav">
+                <li><a href="@Url.Action("MyHours", "Hours")">Approved Timesheets</a></li>
+                <li class="active"><a href="@Url.Action("Custom", "Hours")">Week Ending Report</a></li>
+                <li><a href="@Url.Action("Historical", "Hours")">Historical Report</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    @{
+        var id = string.Empty;
+        if (Request.QueryString["UserDetails"] != null)
+        {
+            id = Request.QueryString["UserDetails"].ToString();
+        }
+    }
+
+    <div>
+        @*<a href="@Url.Action("ExportToExcel", "Hours", new { id = id })" class="btn btn-primary btn-sm"><i class="fa fa-file-excel-o fa-2x"></i>&nbsp;Export to Excel</a>
+            <p></p>*@
+        <div class="row">
+            <div class="col-md-12">
+                @if (ViewBag.Message != null)
+                {
+                    <div id="divMessage" class="@ViewBag.CSS" role="alertdialog">
+                        @ViewBag.Message
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-info text-center" role="alertdialog">
+                    <span class="fa fa-id-card-o" aria-hidden="true"></span>
+                    @TempData["Message"].ToString()
+                </div>
+            }
+        </div>
+    </div>
+    <div class="row">
+        @using (Html.BeginForm("Custom", "Hours", FormMethod.Get))
+            {
+            <div class="col-md-3">
+
+                @{
+                    if (User.IsInRole("Approver") || User.IsInRole("Admin"))
+                    {
+                        @Html.DropDownList("UserDetails", null, new { @class = "form-control" });
+                    }
+
+                }
+            </div>
+
+                @*<div class="col-md-3">
+                        @Html.DropDownList("StatusCode", new List<SelectListItem>
+                                    {
+                                        new SelectListItem{ Text="--Filter by Status--", Value = "Null" },
+                                        new SelectListItem{ Text="Not Submitted", Value = "0" },
+                                        new SelectListItem{ Text="Submitted", Value = "1" },
+                                        new SelectListItem{ Text="Approved", Value = "2" },
+                                        new SelectListItem{ Text="Sent Back", Value = "4" },
+                                     }, htmlAttributes: new { @class = "form-control", @id = "StatusCode", @name = "StatusCode" })
+                        <input type="hidden" id="test" name="test" value="22" />
+                    </div>*@
+
+                    <div class="col-md-6">
+                        <label for="endDate">Filter by week ending:</label>
+                        @(Html.Kendo().DatePicker()
+                                                                                      .Name("endDate").Value(@ViewBag.myEndDate)
+                                                                                      .HtmlAttributes(new { id = "weekEnding" })
+                        )
+                        <br />
+                       
+                        <input type="submit" value="Refresh" name="form" id="form" class="btn btn-primary btn-sm" />
+                        <input type="button" class='btn btn-primary btn-sm' value="Current Week" onclick="location.href='@Url.Action("Reset", "Hours")'" />
+                    </div>
+
+                    }
+    </div>
+
+    <p></p>
+
+    <table class="table table table-hover table-condensed table-responsive table-striped">
+
+        <tr>
+
+            <th>
+                Employee
+            </th>
+            <th>
+                Date
+            </th>
+            <th>
+                Status
+            </th>
+            <th>
+                Approver
+            </th>
+        </tr>
+
+        @foreach (var item in Model)
+            {
+            <tr>
+
+                <td width="25%">
+                    @item.FirstName @item.LastName
+                </td>
+
+                <td width="25%">
+                    @item.Date.ToString("M/dd/yyyy")
+                </td>
+
+                <td width="25%">
+                    @if (item.StatusCode == 0)
+                    {
+                        <span class="label label-default">Not Submitted</span>
+                    }
+                    else if (item.StatusCode == 1)
+                    {
+                        <span class="label label-info" style="color:#fff">Submitted</span>
+
+                    }
+                    else if (item.StatusCode == 2)
+                    {
+                        <span class="label label-success">Approved</span>
+                    }
+                    else if (item.StatusCode == 4)
+                    {
+                        <span class="label label-danger">Sent Back</span>
+                    }
+                </td>
+
+                <td width="25%">
+                    @item.Approver
+                </td>
+            </tr>
+        }
+
+        <tr>
+
+            <td colspan="6">
+
+                @{
+                    if (ViewBag.ErrorMessage != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.ErrorMessage
+                        </div>
+                    }
+                    else if (ViewBag.InfoMessage != null)
+                    {
+                        <div class="alert alert-info">
+                            @ViewBag.InfoMessage
+                        </div>
+                    }
+                    else if (ViewBag.SuccessMessage != null)
+                    {
+                        <div class="alert alert-success">
+                            @ViewBag.SuccessMessage
+                        </div>
+
+                        var startDate = string.Empty;
+                        var endDate = string.Empty;
+
+                        if (Request.QueryString["startDate"] != null)
+                        {
+                            startDate = Request.QueryString["startDate"].ToString();
+                        }
+
+                        if (Request.QueryString["endDate"] != null)
+                        {
+                            endDate = Request.QueryString["endDate"].ToString();
+                        }
+
+                    }
+                }
+            </td>
+        </tr>
+    </table>
+</div>

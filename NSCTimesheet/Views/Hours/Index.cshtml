@@ -1,0 +1,44 @@
+﻿@model IEnumerable<NSCToday.Models.Hours>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.EventsId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SubmissionId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.HoursWorked)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.EventsId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SubmissionId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.HoursWorked)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.HoursId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.HoursId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.HoursId })
+        </td>
+    </tr>
+}
+</table>

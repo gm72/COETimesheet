@@ -1,0 +1,49 @@
+﻿@using Microsoft.AspNet.Identity
+@if (Request.IsAuthenticated)
+{
+    using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
+    {
+        @Html.AntiForgeryToken()
+        var thisName = string.Empty;
+        if (Session["Name"] != null)
+        {
+            thisName = "Hello, " +  Session["Name"].ToString();
+        }
+        <ul class="nav navbar-nav navbar-right">
+            <li><a href="https://nshe-nsc.okta.com/login/login.htm?fromURI=%2Fhome%2Fbookmark%2F0oa3zunqmvjBTzr521t7%2F2557" target="_blank">Workday</a></li>
+            <li>@Html.ActionLink("Help", "Help", "Home")</li>
+            <li><a href="javascript:document.getElementById('logoutForm').submit()" onclick="Logoff();"><strong>@thisName</strong> [Log off]</a></li>
+        </ul>
+    }
+}
+else
+{
+    <ul class="nav navbar-nav navbar-right">
+        <li>@Html.ActionLink("Log in", "Login", "Account", routeValues: null, htmlAttributes: new { id = "loginLink" })</li>
+    </ul>
+}
+
+<script>
+    function Logout() {
+        //$.getJSON("/Account/Logout",
+        //{},
+        //function (data) {
+        //    if (!data) {
+        //        alert("Success");
+        //    }
+        //    else
+        //    {
+        //        alert(data);
+        //    }
+        //});
+        $(document).ready(function () {
+            $.ajax({
+                url: "/Account/Logout",
+                type: "POST",
+                error: function (response) {
+                    alert(response);
+                }
+            });
+        });
+    }
+</script>
